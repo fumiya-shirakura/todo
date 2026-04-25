@@ -102,6 +102,13 @@ body {
   transform: scale(0.95);
 }
 
+/* Error message */
+.error-message {
+  margin-top: 8px;
+  font-size: 13px;
+  color: var(--danger);
+}
+
 /* Filter bar */
 .filter-bar {
   display: flex;

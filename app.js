@@ -14,6 +14,7 @@
   const countEl = document.getElementById('count');
   const clearBtn = document.getElementById('clearBtn');
   const filterBtns = document.querySelectorAll('.filter-btn');
+  const errorMessage = document.getElementById('errorMessage');
 
   // --- Persistence ---
   function load() {
@@ -206,8 +207,17 @@
   // --- Events ---
   form.addEventListener('submit', e => {
     e.preventDefault();
+    if (!input.value.trim()) {
+      errorMessage.hidden = false;
+      return;
+    }
+    errorMessage.hidden = true;
     addTodo(input.value);
     input.value = '';
+  });
+
+  input.addEventListener('input', () => {
+    if (input.value.trim()) errorMessage.hidden = true;
   });
 
   clearBtn.addEventListener('click', clearCompleted);
